@@ -12,10 +12,10 @@ void getNeeds(Category& category) {
     double amount;
     string description;
 
-    cout << "Enter item: ";
+    cout << "Where's the money going?: ";
     getline(cin >> ws, description);
 
-    cout << "Enter amount: $";
+    cout << "How much?: $";
     while (!(cin >> amount) || amount < 0) {
         cout << "INVALID. Please enter a positive number: $";
         cin.clear();
@@ -32,7 +32,7 @@ int main() {
     
     Category essentials("Essentials");
     Category wants("Wants");
-    Category goals("Savings");
+    Category save("Savings");
 
     cout << "| ZERO-BASED BUDGET TOOL |" << endl;
     cout << endl << "Enter today's income: $";
@@ -44,7 +44,7 @@ int main() {
 
     int choice = 0;
     while (choice != 5) {
-        double totalAllocated = essentials.getTotal() + wants.getTotal() + goals.getTotal();
+        double totalAllocated = essentials.getTotal() + wants.getTotal() + save.getTotal();
         double leftover = income - totalAllocated;
 
         if (abs(leftover) < 0.005) {
@@ -89,12 +89,12 @@ int main() {
                 getNeeds(wants);
                 break;
             case 3:
-                getNeeds(goals);
+                getNeeds(save);
                 break;
             case 4:
                 essentials.displayItems();
                 wants.displayItems();
-                goals.displayItems();
+                save.displayItems();
                 break;
             case 5:
                 if (leftover != 0.0) {
