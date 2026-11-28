@@ -24,7 +24,7 @@ void getNeeds(Category& category) {
 
     Transaction newTx(description, amount);
     category.addTransaction(newTx);
-    cout << "Added '" << description << "' to " << category.getName() << ".\n";
+    cout << "\nAdded '" << description << "' to " << category.getName() << ".\n";
 }
 
 int main() {
@@ -71,7 +71,7 @@ int main() {
         cout << "3. Savings\n";
         cout << "4. View Full Budget Breakdown\n";
         cout << "5. Exit\n";
-        cout << "Enter a number (1-5): ";
+        cout << "\nEnter a number (1-5): ";
 
         if (!(cin >> choice)) {
             cout << "INVALID. Please enter a number between 1 and 5.\n";
