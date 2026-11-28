@@ -17,7 +17,7 @@ void getNeeds(Category& category) {
 
     cout << "Enter amount: $";
     while (!(cin >> amount) || amount < 0) {
-        cout << "Invalid amount. Please enter a positive number: $";
+        cout << "INVALID. Please enter a positive number: $";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
@@ -30,14 +30,14 @@ void getNeeds(Category& category) {
 int main() {
     double income = 0.0;
     
-    Category essentials("Essentials (Bills & Needs)");
+    Category essentials("Essentials");
     Category wants("Wants");
-    Category goals("Savings & Goals");
+    Category goals("Savings");
 
-    cout << "=== ZERO-BASED BUDGET ===\n";
-    cout << "Enter your current monthly income: $";
+    cout << "| ZERO-BASED BUDGET TOOL |\n";
+    cout << "Enter today's income: $";
     while (!(cin >> income) || income < 0) {
-        cout << "Invalid input. Enter a valid income: $";
+        cout << "INVALID. Enter a valid income: $";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
@@ -51,30 +51,30 @@ int main() {
             leftover = 0.0;
         }
 
-        cout << "\n========================================\n";
+        cout << "\n| ASSIGN INCOME |\n";
         cout << fixed << setprecision(2);
         cout << "Income:    $" << income << "\n";
         cout << "Allocated: $" << totalAllocated << "\n";
         cout << "Leftover:  $" << leftover;
 
         if (leftover == 0.0) {
-            cout << " [ZERO-BASED TARGET MET!]";
+            cout << "PERFECT!";
         } else if (leftover < 0.0) {
-            cout << " [WARNING: OVER BUDGET!]";
+            cout << "OVER BUDGET!";
         } else {
-            cout << " [Assign these remaining dollars]";
+            cout << "Remaining";
         }
-        cout << "\n========================================\n";
+        cout << "\n| OPTIONS |\n";
 
-        cout << "1. Add Essential (Bills/Needs)\n";
+        cout << "1. Add Essential\n";
         cout << "2. Add Want\n";
-        cout << "3. Add Goal/Savings\n";
+        cout << "3. Add Savings\n";
         cout << "4. View Full Budget Breakdown\n";
         cout << "5. Exit\n";
-        cout << "Choose an option: ";
+        cout << "Enter a number (1-5): ";
 
         if (!(cin >> choice)) {
-            cout << "Invalid input. Please enter a number (1-5).\n";
+            cout << "INVALID. Please enter a number between 1 and 5.\n";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             choice = 0;
@@ -98,12 +98,13 @@ int main() {
                 break;
             case 5:
                 if (leftover != 0.0) {
-                    cout << "\nReminder: A true Zero-Based Budget ends at $0.00 leftover!\n";
+                    cout << "\nA Zero-Based Budget should end with $0.00!\n";
+                    cout << "\nAll funds should recieve a purpose.\n";
                 }
-                cout << "Exiting budget tool. Goodbye!\n";
+                cout << "HAPPY BUDGETTING!\n";
                 break;
             default:
-                cout << "Invalid choice. Try again.\n";
+                cout << "INVALID. Try again.\n";
         }
     }
 
