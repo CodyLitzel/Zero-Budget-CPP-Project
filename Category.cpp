@@ -23,9 +23,9 @@ string Category::getName() const {
 }
 
 void Category::displayItems() const {
-    cout << "\n--- " << name << " ---\n";
+    cout << "\n--- " << name << " ---" << endl;
     if (transactions.empty()) {
-        cout << "  (No items added yet)\n";
+        cout << "  (No items added yet)" << endl;
         return;
     }
 
@@ -33,5 +33,5 @@ void Category::displayItems() const {
     for (const auto& tx : transactions) {
         cout << "  - " << tx.getDescription() << ": $" << tx.getAmount() << "\n";
     }
-    cout << "  Category Subtotal: $" << getTotal() << "\n";
+    cout << "  Category Subtotal: $" << getTotal() << endl;
 }

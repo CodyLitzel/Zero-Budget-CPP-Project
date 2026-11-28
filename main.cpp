@@ -24,7 +24,7 @@ void getNeeds(Category& category) {
 
     Transaction newTx(description, amount);
     category.addTransaction(newTx);
-    cout << "\nAdded '" << description << "' to " << category.getName() << ".\n";
+    cout << "\nAdded '" << description << "' to " << category.getName() << "." << endl;
 }
 
 int main() {
@@ -34,8 +34,8 @@ int main() {
     Category wants("Wants");
     Category goals("Savings");
 
-    cout << "| ZERO-BASED BUDGET TOOL |\n";
-    cout << "\nEnter today's income: $";
+    cout << "| ZERO-BASED BUDGET TOOL |" << endl;
+    cout << endl << "Enter today's income: $";
     while (!(cin >> income) || income < 0) {
         cout << "INVALID. Enter a valid income: $";
         cin.clear();
@@ -51,30 +51,30 @@ int main() {
             leftover = 0.0;
         }
 
-        cout << "\n| ASSIGN INCOME |\n";
+        cout << endl << "| ASSIGN INCOME |" << endl;
         cout << fixed << setprecision(2);
-        cout << "\nIncome:    $" << income << "\n";
-        cout << "Allocated: $" << totalAllocated << "\n";
+        cout << endl << "Income:    $" << income << endl;
+        cout << "Allocated: $" << totalAllocated << endl;
         cout << "Leftover:  $" << leftover;
 
         if (leftover == 0.0) {
-            cout << "PERFECT!";
+            cout << "PERFECT!" << endl;
         } else if (leftover < 0.0) {
-            cout << "OVER BUDGET!";
+            cout << "OVER BUDGET!" << endl;
         } else {
-            cout << " Remaining\n";
+            cout << " Remaining" << endl;
         }
-        cout << "\n| OPTIONS |\n";
+        cout << endl << "| OPTIONS |" << endl;
 
-        cout << "\n1. Essential\n";
-        cout << "2. Want\n";
-        cout << "3. Savings\n";
-        cout << "4. View Full Budget Breakdown\n";
-        cout << "5. Exit\n";
-        cout << "\nEnter a number (1-5): ";
+        cout << endl << "1. Essential" << endl;
+        cout << "2. Want" << endl;
+        cout << "3. Savings" << endl;
+        cout << "4. View Full Budget Breakdown" << endl;
+        cout << "5. Exit" << endl;
+        cout << endl << "Enter a number (1-5): ";
 
         if (!(cin >> choice)) {
-            cout << "INVALID. Please enter a number between 1 and 5.\n";
+            cout << "INVALID. Please enter a number between 1 and 5." << endl;
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             choice = 0;
@@ -98,13 +98,13 @@ int main() {
                 break;
             case 5:
                 if (leftover != 0.0) {
-                    cout << "\nA Zero-Based Budget should end with $0.00!\n";
-                    cout << "\nAll funds should recieve a purpose.\n";
+                    cout << endl << "A Zero-Based Budget should end with $0.00!" << endl;
+                    cout << "All funds should recieve a purpose." << endl;
                 }
-                cout << "\nHAPPY BUDGETTING!\n";
+                cout << endl << "HAPPY BUDGETTING!" << endl;
                 break;
             default:
-                cout << "INVALID. Try again.\n";
+                cout << "INVALID. Try again." << endl;
         }
     }
 
