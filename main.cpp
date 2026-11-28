@@ -35,7 +35,7 @@ int main() {
     Category goals("Savings");
 
     cout << "| ZERO-BASED BUDGET TOOL |\n";
-    cout << "Enter today's income: $";
+    cout << "\nEnter today's income: $";
     while (!(cin >> income) || income < 0) {
         cout << "INVALID. Enter a valid income: $";
         cin.clear();
@@ -53,7 +53,7 @@ int main() {
 
         cout << "\n| ASSIGN INCOME |\n";
         cout << fixed << setprecision(2);
-        cout << "Income:    $" << income << "\n";
+        cout << "\nIncome:    $" << income << "\n";
         cout << "Allocated: $" << totalAllocated << "\n";
         cout << "Leftover:  $" << leftover;
 
@@ -62,11 +62,11 @@ int main() {
         } else if (leftover < 0.0) {
             cout << "OVER BUDGET!";
         } else {
-            cout << "Remaining";
+            cout << " Remaining\n";
         }
         cout << "\n| OPTIONS |\n";
 
-        cout << "1. Add Essential\n";
+        cout << "\n1. Add Essential\n";
         cout << "2. Add Want\n";
         cout << "3. Add Savings\n";
         cout << "4. View Full Budget Breakdown\n";
@@ -101,7 +101,7 @@ int main() {
                     cout << "\nA Zero-Based Budget should end with $0.00!\n";
                     cout << "\nAll funds should recieve a purpose.\n";
                 }
-                cout << "HAPPY BUDGETTING!\n";
+                cout << "\nHAPPY BUDGETTING!\n";
                 break;
             default:
                 cout << "INVALID. Try again.\n";
