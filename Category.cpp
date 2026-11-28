@@ -21,12 +21,3 @@ double Category::getTotal() const {
 string Category::getName() const {
     return name;
 }   
-
-void Category::displayItems() const {
-    cout << "Category: " << name << endl;
-    cout << "Transactions:" << endl;
-    for (const auto& transaction : transactions) {
-        cout << " - " << transaction.getDescription() << ": $" << fixed << setprecision(2) << transaction.getAmount() << endl;
-    }
-    cout << "Total: $" << fixed << setprecision(2) << getTotal() << endl;
-}

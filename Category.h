@@ -17,6 +17,8 @@ class Category {
             transactions.push_back(transaction);
         }
 
+        Category(string categoryName);
+
         double getTotal() const;
         std::string getName() const;
         void displayItems() const;
