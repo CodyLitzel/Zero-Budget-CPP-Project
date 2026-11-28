@@ -66,10 +66,10 @@ int main() {
         }
         cout << endl << "| OPTIONS |" << endl;
 
-        cout << endl << "1. Essential" << endl;
-        cout << "2. Want" << endl;
+        cout << endl << "1. Essentials" << endl;
+        cout << "2. Wants" << endl;
         cout << "3. Savings" << endl;
-        cout << "4. View Full Budget Breakdown" << endl;
+        cout << "4. Budget Breakdown" << endl;
         cout << "5. Exit" << endl;
         cout << endl << "Enter a number (1-5): ";
 

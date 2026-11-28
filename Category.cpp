@@ -23,15 +23,15 @@ string Category::getName() const {
 }
 
 void Category::displayItems() const {
-    cout << endl << "--- " << name << " ---" << endl;
+    cout << endl << "|   " << name << "   |" << endl;
     if (transactions.empty()) {
-        cout << "  (No items added yet)" << endl;
+        cout << "  (empty)" << endl;
         return;
     }
 
     cout << fixed << setprecision(2);
     for (const auto& tx : transactions) {
-        cout << "  - " << tx.getDescription() << ": $" << tx.getAmount() << "\n";
+        cout << tx.getDescription() << ": $" << tx.getAmount() << endl;
     }
-    cout << "  Category Subtotal: $" << getTotal() << endl;
+    cout << "| Allocated: $" << getTotal() << endl;
 }
