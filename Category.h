@@ -19,4 +19,4 @@ public:
     void displayItems() const;
 };
 
-#endif // CATEGORY_H
+#endif 

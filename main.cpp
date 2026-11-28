@@ -12,7 +12,7 @@ void getNeeds(Category& category) {
     double amount;
     string description;
 
-    cout << "Enter priority expense: ";
+    cout << "Enter item: ";
     getline(cin >> ws, description);
 
     cout << "Enter amount: $";
@@ -47,7 +47,6 @@ int main() {
         double totalAllocated = essentials.getTotal() + wants.getTotal() + goals.getTotal();
         double leftover = income - totalAllocated;
 
-        // Avoid floating-point -0.00 or tiny rounding errors
         if (abs(leftover) < 0.005) {
             leftover = 0.0;
         }

@@ -14,4 +14,4 @@ class Transaction {
         double getAmount() const;
 };
 
-#endif // TRANSACTION_H
+#endif
