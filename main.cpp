@@ -66,9 +66,9 @@ int main() {
         }
         cout << "\n| OPTIONS |\n";
 
-        cout << "\n1. Add Essential\n";
-        cout << "2. Add Want\n";
-        cout << "3. Add Savings\n";
+        cout << "\n1. Essential\n";
+        cout << "2. Want\n";
+        cout << "3. Savings\n";
         cout << "4. View Full Budget Breakdown\n";
         cout << "5. Exit\n";
         cout << "Enter a number (1-5): ";
