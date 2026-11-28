@@ -22,8 +22,8 @@ void getNeeds(Category& category) {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 
-    Transaction newTx(description, amount);
-    category.addTransaction(newTx);
+    Transaction newTransaction(description, amount);
+    category.addTransaction(newTransaction);
     cout << endl << "Added '" << description << "' to " << category.getName() << "." << endl;
 }
 
