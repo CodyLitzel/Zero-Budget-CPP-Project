@@ -6,22 +6,17 @@
 #include "Transaction.h"
 
 class Category {
-    private:
-        std::string name;
-        std::vector<Transaction> transactions;
+private:
+    std::string name;
+    std::vector<Transaction> transactions;
 
-    public:
-        Category(const std::string& categoryName) : name(categoryName) {}
+public:
+    explicit Category(const std::string& categoryName);
 
-        void addTransaction(const Transaction& transaction) {
-            transactions.push_back(transaction);
-        }
-
-        Category(string categoryName);
-
-        double getTotal() const;
-        std::string getName() const;
-        void displayItems() const;
+    void addTransaction(const Transaction& transaction);
+    double getTotal() const;
+    std::string getName() const;
+    void displayItems() const;
 };
 
 #endif // CATEGORY_H

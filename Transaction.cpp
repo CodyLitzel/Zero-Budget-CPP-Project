@@ -11,4 +11,5 @@ string Transaction::getDescription() const {
 
 double Transaction::getAmount() const {
     return amount;
+    
 }

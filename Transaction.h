@@ -9,13 +9,9 @@ class Transaction {
         double amount;
 
     public:
-        Transaction(const std::string& desc, double amt) : description(desc), amount(amt) {}
-        std::string getDescription() const {
-            return description;
-        }
-        double getAmount() const {
-            return amount;
-        }
+        Transaction(const std::string& description, double amount);
+        std::string getDescription() const;
+        double getAmount() const;
 };
 
 #endif // TRANSACTION_H

@@ -2,6 +2,7 @@
 #include <string>
 #include <iomanip>
 #include <limits>
+#include <cmath>
 #include "Category.h"
 #include "Transaction.h"
 
@@ -33,7 +34,7 @@ int main() {
     Category wants("Wants");
     Category goals("Savings & Goals");
 
-    cout << "=== ZERO-BASED ===\n";
+    cout << "=== ZERO-BASED BUDGET ===\n";
     cout << "Enter your current monthly income: $";
     while (!(cin >> income) || income < 0) {
         cout << "Invalid input. Enter a valid income: $";
@@ -45,6 +46,11 @@ int main() {
     while (choice != 5) {
         double totalAllocated = essentials.getTotal() + wants.getTotal() + goals.getTotal();
         double leftover = income - totalAllocated;
+
+        // Avoid floating-point -0.00 or tiny rounding errors
+        if (abs(leftover) < 0.005) {
+            leftover = 0.0;
+        }
 
         cout << "\n========================================\n";
         cout << fixed << setprecision(2);
@@ -67,7 +73,14 @@ int main() {
         cout << "4. View Full Budget Breakdown\n";
         cout << "5. Exit\n";
         cout << "Choose an option: ";
-        cin >> choice;
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input. Please enter a number (1-5).\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = 0;
+            continue;
+        }
 
         switch (choice) {
             case 1:
@@ -92,8 +105,6 @@ int main() {
                 break;
             default:
                 cout << "Invalid choice. Try again.\n";
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
         }
     }
 
