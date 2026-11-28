@@ -23,7 +23,7 @@ string Category::getName() const {
 }
 
 void Category::displayItems() const {
-    cout << "\n--- " << name << " ---" << endl;
+    cout << endl << "--- " << name << " ---" << endl;
     if (transactions.empty()) {
         cout << "  (No items added yet)" << endl;
         return;

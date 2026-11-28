@@ -24,7 +24,7 @@ void getNeeds(Category& category) {
 
     Transaction newTx(description, amount);
     category.addTransaction(newTx);
-    cout << "\nAdded '" << description << "' to " << category.getName() << "." << endl;
+    cout << endl << "Added '" << description << "' to " << category.getName() << "." << endl;
 }
 
 int main() {
@@ -99,9 +99,9 @@ int main() {
             case 5:
                 if (leftover != 0.0) {
                     cout << endl << "A Zero-Based Budget should end with $0.00!" << endl;
-                    cout << "All funds should recieve a purpose." << endl;
+                    cout << "All funds should receive a purpose." << endl;
                 }
-                cout << endl << "HAPPY BUDGETTING!" << endl;
+                cout << endl << "HAPPY BUDGETING!" << endl;
                 break;
             default:
                 cout << "INVALID. Try again." << endl;
