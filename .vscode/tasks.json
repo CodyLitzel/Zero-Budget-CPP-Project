@@ -9,7 +9,9 @@
                 "/EHsc",
                 "/nologo",
                 "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
-                "${file}"
+                "${workspaceFolder}\\main.cpp",
+                "${workspaceFolder}\\Transaction.cpp",
+                "${workspaceFolder}\\Category.cpp"
             ],
             "options": {
                 "cwd": "${fileDirname}"
