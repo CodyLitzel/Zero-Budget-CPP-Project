@@ -17,7 +17,7 @@ void getNeeds(Category& category) {
 
     cout << "How much?: $";
     while (!(cin >> amount) || amount < 0) {
-        cout << "INVALID. Please enter a positive number: $";
+        cout << "INVALID. Positive value only: $";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
