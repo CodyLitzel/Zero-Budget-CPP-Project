@@ -58,9 +58,9 @@ int main() {
         cout << "Leftover:  $" << leftover;
 
         if (leftover == 0.0) {
-            cout << "PERFECT!" << endl;
+            cout << " PERFECT!" << endl;
         } else if (leftover < 0.0) {
-            cout << "OVER BUDGET!" << endl;
+            cout << " OVER BUDGET!" << endl;
         } else {
             cout << " Remaining" << endl;
         }
