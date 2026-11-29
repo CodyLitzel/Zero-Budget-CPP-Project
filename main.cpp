@@ -10,10 +10,10 @@ using namespace std;
 
 void getNeeds(Category& category) {
     double amount;
-    string description;
+    string item;
 
     cout << "Where's the money going?: ";
-    getline(cin >> ws, description);
+    getline(cin >> ws, item);
 
     cout << "How much?: $";
     while (!(cin >> amount) || amount < 0) {
@@ -22,9 +22,9 @@ void getNeeds(Category& category) {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 
-    Transaction newTransaction(description, amount);
+    Transaction newTransaction(item, amount);
     category.addTransaction(newTransaction);
-    cout << endl << "Added '" << description << "' to " << category.getName() << "." << endl;
+    cout << endl << "Added '" << item << "' to " << category.getName() << "." << endl;
 }
 
 int main() {

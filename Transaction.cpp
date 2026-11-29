@@ -2,11 +2,11 @@
 
 using namespace std;
 
-Transaction::Transaction(const string& description, double amount)
-    : description(description), amount(amount) {}
+Transaction::Transaction(const string& item, double amount)
+    : item(item), amount(amount) {}
 
-string Transaction::getDescription() const {
-    return description;
+string Transaction::getItem() const {
+    return item;
 }
 
 double Transaction::getAmount() const {

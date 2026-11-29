@@ -5,12 +5,12 @@
 
 class Transaction {
     private:
-        std::string description;
+        std::string item;
         double amount;
 
     public:
-        Transaction(const std::string& description, double amount);
-        std::string getDescription() const;
+        Transaction(const std::string& item, double amount);
+        std::string getItem() const;
         double getAmount() const;
 };
 

@@ -31,7 +31,7 @@ void Category::displayItems() const {
 
     cout << fixed << setprecision(2);
     for (const auto& transaction : transactions) {
-        cout << transaction.getDescription() << ": $" << transaction.getAmount() << endl;
+        cout << transaction.getItem() << ": $" << transaction.getAmount() << endl;
     }
     cout << "| Allocated: $" << getTotal() << endl;
 }
