@@ -12,10 +12,10 @@ void getNeeds(Category& category) {
     double amount;
     string item;
 
-    cout << "Where's the money going?: ";
+    cout << endl << "Where's the money going?: ";
     getline(cin >> ws, item);
 
-    cout << "How much?: $";
+    cout << endl << "How much?: $";
     while (!(cin >> amount) || amount < 0) {
         cout << "INVALID. Positive value only: $";
         cin.clear();
@@ -37,7 +37,7 @@ int main() {
     cout << "| ZERO-BASED BUDGET TOOL |" << endl;
     cout << endl << "Enter today's income: $";
     while (!(cin >> income) || income < 0) {
-        cout << "INVALID. Enter a valid income: $";
+        cout << endl << "INVALID. Enter a valid income: $";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
@@ -74,7 +74,7 @@ int main() {
         cout << endl << "Enter a number (1-5): ";
 
         if (!(cin >> choice)) {
-            cout << "INVALID. Please enter a number between 1 and 5." << endl;
+            cout << endl << "INVALID. Please enter a number between 1 and 5." << endl;
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             choice = 0;
@@ -104,7 +104,7 @@ int main() {
                 cout << endl << "HAPPY BUDGETING!" << endl;
                 break;
             default:
-                cout << "INVALID. Try again." << endl;
+                cout << endl << "INVALID. Try again." << endl;
         }
     }
 
