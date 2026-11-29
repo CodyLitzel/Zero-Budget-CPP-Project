@@ -3,6 +3,7 @@
 
 #include <string>
 
+
 class Transaction {
     private:
         std::string item;

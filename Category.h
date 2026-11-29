@@ -5,6 +5,7 @@
 #include <vector>
 #include "Transaction.h"
 
+
 class Category {
 private:
     std::string name;

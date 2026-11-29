@@ -4,6 +4,7 @@
 
 using namespace std;
 
+
 Category::Category(const string& categoryName) : name(categoryName) {}
 
 void Category::addTransaction(const Transaction& transaction) {

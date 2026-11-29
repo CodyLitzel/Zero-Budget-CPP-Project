@@ -8,6 +8,7 @@
 
 using namespace std;
 
+
 void getNeeds(Category& category) {
     double amount;
     string item;
