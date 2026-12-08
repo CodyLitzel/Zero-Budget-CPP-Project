@@ -1,4 +1,3 @@
-#define CPPHTTPLIB_OPENSSL_SUPPORT
 #include "httplib.h"
 #include "json.hpp"
 #include <iostream>
@@ -18,7 +17,6 @@ bool loadExchangeRates(map<string, double>& rates) {
     cout << "Fetching live exchange rates from the web..." << endl;
     httplib::Client cli("http://api.frankfurter.app");
     cli.set_follow_location(true);
-    cli.enable_server_certificate_verification(false);
     auto res = cli.Get("/latest?from=USD");
 
     if (!res) {
