@@ -18,6 +18,7 @@
 using namespace std;
 using json = nlohmann::json;
 
+// Logic sends GET request, fetches API data, and ensures success or failure.
 bool loadExchangeRates(map<string, double>& rates) {
     cout << "Fetching live exchange rates from the web..." << endl;
     httplib::Client cli("http://api.frankfurter.app");
@@ -37,6 +38,7 @@ bool loadExchangeRates(map<string, double>& rates) {
         return false;
     }
 
+    // Parse and converts JSON response rates
     try {
         json data = json::parse(res->body);
 
@@ -56,6 +58,7 @@ bool loadExchangeRates(map<string, double>& rates) {
     }
 }
 
+// Additional logic to input for currency conversion based on provided currency code.
 void convertCurrency(const map<string, double>& rates) {
     double budgetUSD = 0.0;
     string targetCurrency;
@@ -156,7 +159,7 @@ int main() {
         cout << "2. Wants" << endl;
         cout << "3. Savings" << endl;
         cout << "4. Budget Breakdown" << endl;
-        cout << "5. Convert Currency" << endl;
+        cout << "5. Convert Currency" << endl; // new option in budget app
         cout << "6. Exit" << endl;
         cout << endl << "Enter a number (1-6): ";
 
@@ -183,7 +186,7 @@ int main() {
                 wants.displayItems();
                 save.displayItems();
                 break;
-            case 5:
+            case 5: // new case for conversion
                 convertCurrency(exchangeRates);
                 break;
             case 6:
