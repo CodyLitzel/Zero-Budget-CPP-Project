@@ -87,7 +87,6 @@ void convertCurrency(const map<string, double>& rates) {
     cout << "Your converted budget is: " << convertedAmount << " " << targetCurrency << endl;
 }
 
-
 void getNeeds(Category& category) {
     double amount;
     string item;
