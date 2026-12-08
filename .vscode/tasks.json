@@ -8,10 +8,14 @@
                 "/Zi",
                 "/EHsc",
                 "/nologo",
+                "/I",
+                "C:\\Program Files\\OpenSSL-Win64\\include",
                 "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
                 "${workspaceFolder}\\main.cpp",
                 "${workspaceFolder}\\Transaction.cpp",
-                "${workspaceFolder}\\Category.cpp"
+                "${workspaceFolder}\\Category.cpp",
+                "/link",
+                "/LIBPATH:C:\\Program Files\\OpenSSL-Win64\\lib\\VC\\x64\\MD",
             ],
             "options": {
                 "cwd": "${fileDirname}"
