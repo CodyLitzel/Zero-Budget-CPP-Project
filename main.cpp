@@ -47,7 +47,7 @@ bool loadExchangeRates(map<string, double>& rates) {
 
         rates = data["rates"].get<map<string, double>>();
         rates["USD"] = 1.0;
-        cout << "Success! Data loaded." << endl;
+        cout << "Success! Data loaded." << endl << endl;
         return true;
 
     } catch (const json::parse_error& e) {
