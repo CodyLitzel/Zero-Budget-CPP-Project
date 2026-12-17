@@ -19,6 +19,7 @@
 using namespace std;
 using json = nlohmann::json;
 
+// Validates numeric input to prevent crashes from non-numeric, negative, or trailing characters.
 double getValidDouble(const string& prompt, const string& errorMessage) {
     double value = 0.0;
     while (true) {
@@ -113,6 +114,7 @@ void convertCurrency(const map<string, double>& rates) {
     cout << "Your converted budget is: " << convertedAmount << " " << targetCurrency << endl;
 }
 
+// Prompts user for a description and validated dollar amount, then adds it to a category.
 void getNeeds(Category& category) {
     string item;
     cout << endl << "Where's the money going?: ";
@@ -133,6 +135,7 @@ void getNeeds(Category& category) {
     cout << endl << "Added '" << item << "' to " << category.getName() << "." << endl;
 }
 
+// Serializes current income and all category transactions to an external text file using try/catch.
 void saveBudget(const string& filename, double income, const map<int, Category>& categories) {
     try {
         ofstream outFile;
@@ -155,6 +158,7 @@ void saveBudget(const string& filename, double income, const map<int, Category>&
     }
 }
 
+// Reads and validates saved budget data from an external text file with exception handling.
 void loadBudget(const string& filename, double& income, map<int, Category>& categories) {
     try {
         ifstream inFile(filename);
@@ -213,6 +217,7 @@ void loadBudget(const string& filename, double& income, map<int, Category>& cate
     }
 }
 
+// Initializes the core zero-based budgeting CLI loop.
 int main() {
     map<string, double> exchangeRates;
 
@@ -291,10 +296,10 @@ int main() {
                 case 5: // new case for conversion
                     convertCurrency(exchangeRates);
                     break;
-                case 6:
+                case 6: // Save budget to file
                     saveBudget("budget_data.txt", income, categories);
                     break;
-                case 7:
+                case 7: // Load budget from file
                     loadBudget("budget_data.txt", income, categories);
                     break;
                 case 8:
