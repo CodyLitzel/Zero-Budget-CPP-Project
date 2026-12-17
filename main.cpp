@@ -138,17 +138,78 @@ void saveBudget(const string& filename, double income, const map<int, Category>&
         ofstream outFile;
         outFile.exceptions(ofstream::failbit | ofstream::badbit);
         outFile.open(filename);
+
         outFile << fixed << setprecision(2);
-        outFile << "Income: $" << income << endl;
+        outFile << "INCOME|" << income << "\n";
         for (const auto& pair : categories) {
-            outFile << "[" << pair.second.getName() << "] Total: $" << pair.second.getTotal() << endl;
+            for (const auto& tx : pair.second.getTransactions()) {
+                outFile << "ITEM|" << pair.first << "|" << tx.getItem() << "|" << tx.getAmount() << "\n";
+            }
         }
         outFile.close();
-        cout << endl << "Budget saved to " << filename << "." << endl;
+        cout << endl << "Budget saved to '" << filename << "'." << endl;
     } catch (const ios_base::failure& e) {
-        cout << endl << "ERROR: Failed save to file '" << filename << "' (" << e.what() << ")." << endl;
+        cout << endl << "ERROR: Failed to save file '" << filename << "' (" << e.what() << ")." << endl;
     } catch (const exception& e) {
         cout << endl << "Unexpected error while saving: " << e.what() << endl;
+    }
+}
+
+void loadBudget(const string& filename, double& income, map<int, Category>& categories) {
+    try {
+        ifstream inFile(filename);
+        if (!inFile.is_open()) {
+            cout << endl << "ERROR: Could not open '" << filename << "'. Have you saved a budget yet?" << endl;
+            return;
+        }
+
+        double loadedIncome = 0.0;
+        map<int, Category> tempCategories = {
+            {1, Category("Essentials")},
+            {2, Category("Wants")},
+            {3, Category("Savings")}
+        };
+
+        string line;
+        while (getline(inFile, line)) {
+            if (line.empty()) continue;
+
+            if (line.rfind("INCOME|", 0) == 0) {
+                string valueString = line.substr(7);
+                size_t idx = 0;
+                loadedIncome = stod(valueString, &idx);
+                if (idx != valueString.length() || !isfinite(loadedIncome) || loadedIncome < 0.0) {
+                    throw runtime_error("Corrupted income value.");
+                }
+            } else if (line.rfind("ITEM|", 0) == 0) {
+                size_t p1 = line.find('|', 5);
+                size_t p2 = line.rfind('|');
+                if (p1 == string::npos || p2 == string::npos || p2 <= p1) {
+                    throw runtime_error("Malformed item line.");
+                }
+                string categoryName = line.substr(5, p1 - 5);
+                string itemName = line.substr(p1 + 1, p2 - (p1 + 1));
+                string amountString = line.substr(p2 + 1);
+
+                size_t categoryIdx = 0, amountIdx = 0;
+                int categoryId = stoi(categoryName, &categoryIdx);
+                double amount = stod(amountString, &amountIdx);
+
+                if (categoryIdx != categoryName.length() || amountIdx != amountString.length() ||
+                    itemName.empty() || tempCategories.find(categoryId) == tempCategories.end() ||
+                    !isfinite(amount) || amount < 0.0) {
+                    throw runtime_error("Invalid category, name, or amount.");
+                }
+                tempCategories.at(categoryId).addTransaction(Transaction(itemName, amount));
+            }
+        }
+        inFile.close();
+
+        income = loadedIncome;
+        categories = move(tempCategories);
+        cout << endl << "Budget loaded successfully from '" << filename << "'!" << endl;
+    } catch (const exception& e) {
+        cout << endl << "ERROR: Failed to load '" << filename << "' (" << e.what() << ")." << endl;
     }
 }
 
@@ -173,7 +234,7 @@ int main() {
     );
 
     int choice = 0;
-    while (choice != 6) {
+    while (choice != 8) {
         double totalAllocated = 0.0;
         for (const auto& pair : categories) {
             totalAllocated += pair.second.getTotal();
@@ -203,12 +264,14 @@ int main() {
         cout << "2. Wants" << endl;
         cout << "3. Savings" << endl;
         cout << "4. Budget Breakdown" << endl;
-        cout << "5. Convert Currency" << endl; // new option in budget app
-        cout << "6. Exit" << endl;
-        cout << endl << "Enter a number (1-6): ";
+        cout << "5. Convert Currency" << endl;
+        cout << "6. Save Budget" << endl;
+        cout << "7. Load Budget" << endl;
+        cout << "8. Exit" << endl;
+        cout << endl << "Enter a number (1-8): ";
 
         if (!(cin >> choice) || (cin.peek() != '\n' && cin.peek() != EOF && !isspace(static_cast<unsigned char>(cin.peek())))){
-            cout << endl << "INVALID. Please enter a number between 1 and 6." << endl;
+            cout << endl << "INVALID. Please enter a number between 1 and 8." << endl;
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             choice = 0;
@@ -229,6 +292,12 @@ int main() {
                     convertCurrency(exchangeRates);
                     break;
                 case 6:
+                    saveBudget("budget_data.txt", income, categories);
+                    break;
+                case 7:
+                    loadBudget("budget_data.txt", income, categories);
+                    break;
+                case 8:
                     if (leftover != 0.0) {
                         cout << endl << "A Zero-Based Budget should end with $0.00!" << endl;
                         cout << "All funds should receive a purpose." << endl;

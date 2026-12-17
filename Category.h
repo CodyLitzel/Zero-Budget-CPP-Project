@@ -12,6 +12,9 @@ private:
     std::vector<Transaction> transactions;
 
 public:
+    void clearTransactions();
+    const std::vector<Transaction>& getTransactions() const;
+    
     explicit Category(const std::string& categoryName);
 
     void addTransaction(const Transaction& transaction);

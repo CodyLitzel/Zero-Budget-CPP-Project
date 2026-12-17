@@ -23,6 +23,14 @@ string Category::getName() const {
     return name;
 }
 
+void Category::clearTransactions() {
+    transactions.clear();
+}
+
+const vector<Transaction>& Category::getTransactions() const {
+    return transactions;
+}
+
 void Category::displayItems() const {
     cout << endl << "|   " << name << "   |" << endl;
     if (transactions.empty()) {
