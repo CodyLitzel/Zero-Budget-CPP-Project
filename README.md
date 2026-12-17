@@ -26,6 +26,22 @@ This Zero-Based Budgeting Application can...
 * **OpenSSL** (`libssl` and `libcrypto`) for HTTPS support in `cpp-httplib`
 
 
+### Build & Run
+
+#### Option 1: Windows (MSVC Developer Command Prompt)
+```bash
+cl /EHsc /std:c++17 /I "C:\Program Files\OpenSSL-Win64\include" main.cpp Transaction.cpp Category.cpp /Fe:ZeroBudgetApp.exe /link /LIBPATH:"C:\Program Files\OpenSSL-Win64\lib\VC\x64\MD"
+ZeroBudgetApp.exe
+```
+*(Update the OpenSSL include and library paths above if OpenSSL is installed in a different directory on your machine.)*
+
+#### Option 2: Linux / macOS (`g++`)
+```bash
+g++ -std=c++17 main.cpp Category.cpp Transaction.cpp -lssl -lcrypto -lpthread -o ZeroBudgetApp
+./ZeroBudgetApp
+```
+
+
 
 ## Architecture Overview
 
