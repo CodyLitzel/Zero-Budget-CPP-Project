@@ -119,9 +119,11 @@ int main() {
 
     double income = 0.0;
     
-    Category essentials("Essentials");
-    Category wants("Wants");
-    Category save("Savings");
+    map<int, Category> categories = {
+        {1, Category("Essentials")},
+        {2, Category("Wants")},
+        {3, Category("Savings")}
+    };
 
     cout << "| ZERO-BASED BUDGET TOOL |" << endl;
     cout << endl << "Enter today's income: $";
@@ -133,7 +135,10 @@ int main() {
 
     int choice = 0;
     while (choice != 6) {
-        double totalAllocated = essentials.getTotal() + wants.getTotal() + save.getTotal();
+        double totalAllocated = 0.0;
+        for (const auto& pair : categories) {
+            totalAllocated += pair.second.getTotal();
+        }
         double leftover = income - totalAllocated;
 
         if (abs(leftover) < 0.005) {
@@ -171,33 +176,28 @@ int main() {
             continue;
         }
 
-        switch (choice) {
-            case 1:
-                getNeeds(essentials);
-                break;
-            case 2:
-                getNeeds(wants);
-                break;
-            case 3:
-                getNeeds(save);
-                break;
-            case 4:
-                essentials.displayItems();
-                wants.displayItems();
-                save.displayItems();
-                break;
-            case 5: // new case for conversion
-                convertCurrency(exchangeRates);
-                break;
-            case 6:
-                if (leftover != 0.0) {
-                    cout << endl << "A Zero-Based Budget should end with $0.00!" << endl;
-                    cout << "All funds should receive a purpose." << endl;
-                }
-                cout << endl << "HAPPY BUDGETING!" << endl;
-                break;
-            default:
-                cout << endl << "INVALID. Try again." << endl;
+        if (categories.find(choice) != categories.end()) {
+            getNeeds(categories.at(choice));
+        } else {
+            switch (choice) {
+                case 4:
+                    for (const auto& pair : categories) {
+                        pair.second.displayItems();
+                    }
+                    break;
+                case 5: // new case for conversion
+                    convertCurrency(exchangeRates);
+                    break;
+                case 6:
+                    if (leftover != 0.0) {
+                        cout << endl << "A Zero-Based Budget should end with $0.00!" << endl;
+                        cout << "All funds should receive a purpose." << endl;
+                    }
+                    cout << endl << "HAPPY BUDGETING!" << endl;
+                    break;
+                default:
+                    cout << endl << "INVALID. Try again." << endl;
+            }
         }
     }
 
