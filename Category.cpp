@@ -30,7 +30,6 @@ void Category::clearTransactions() {
 const vector<Transaction>& Category::getTransactions() const {
     return transactions;
 }
-
 void Category::displayItems() const {
     cout << endl << "|   " << name << "   |" << endl;
     if (transactions.empty()) {

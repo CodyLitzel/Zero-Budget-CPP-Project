@@ -3,7 +3,7 @@
 
 #include <string>
 
-
+// Represents a transaction that includes the item name and dollar amount.
 class Transaction {
     private:
         std::string item;

@@ -2,7 +2,6 @@
 
 using namespace std;
 
-
 Transaction::Transaction(const string& item, double amount)
     : item(item), amount(amount) {}
 

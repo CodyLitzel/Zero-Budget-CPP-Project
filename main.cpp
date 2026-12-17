@@ -37,7 +37,7 @@ double getValidDouble(const string& prompt, const string& errorMessage) {
     }
 }
 
-// Logic sends GET request, fetches API data, and ensures success or failure.
+// Fetches live currency exchange rates from the Frankfurter API and populates rates.
 bool loadExchangeRates(map<string, double>& rates) {
     cout << "Fetching live exchange rates from the web..." << endl;
     try {
@@ -58,7 +58,6 @@ bool loadExchangeRates(map<string, double>& rates) {
             return false;
         }
         json data = json::parse(res->body);
-        // Parse and converts JSON response rates
 
         if (!data.contains("rates") || !data["rates"].is_object()) {
             cout << "Error: JSON response does not contain 'rates' data." << endl;
@@ -76,7 +75,7 @@ bool loadExchangeRates(map<string, double>& rates) {
     }
 }
 
-// Additional logic to input for currency conversion based on provided currency code.
+// Prompts user for a USD amount, currency code, and converts the amount.
 void convertCurrency(const map<string, double>& rates) {
     double budgetUSD = getValidDouble(
         "\nEnter your budget in USD: $",
@@ -135,7 +134,7 @@ void getNeeds(Category& category) {
     cout << endl << "Added '" << item << "' to " << category.getName() << "." << endl;
 }
 
-// Serializes current income and all category transactions to an external text file using try/catch.
+// Serializes current income and all category transactions to an external text file.
 void saveBudget(const string& filename, double income, const map<int, Category>& categories) {
     try {
         ofstream outFile;
@@ -158,7 +157,7 @@ void saveBudget(const string& filename, double income, const map<int, Category>&
     }
 }
 
-// Reads and validates saved budget data from an external text file with exception handling.
+// Reads and validates saved budget data from an external text file.
 void loadBudget(const string& filename, double& income, map<int, Category>& categories) {
     try {
         ifstream inFile(filename);
@@ -293,13 +292,13 @@ int main() {
                         pair.second.displayItems();
                     }
                     break;
-                case 5: // new case for conversion
+                case 5: 
                     convertCurrency(exchangeRates);
                     break;
-                case 6: // Save budget to file
+                case 6: 
                     saveBudget("budget_data.txt", income, categories);
                     break;
-                case 7: // Load budget from file
+                case 7: 
                     loadBudget("budget_data.txt", income, categories);
                     break;
                 case 8:
